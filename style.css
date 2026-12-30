@@ -143,24 +143,55 @@ body[data-tph-palette="archive"] {
 }
 
 /* ==========================================================================
-   1. STARTUP LOADING SCREEN
+   1. STARTUP LOADING SCREEN (TOP-LAYER <dialog> OVER NATIVE ST LOADER)
    ========================================================================== */
-#tph-boot-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 999990;
+#preloader,
+.popup:has(#loader) {
+    background: var(--tph-bg) !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.popup:has(#loader)::backdrop {
+    background: var(--tph-bg) !important;
+    backdrop-filter: none !important;
+}
+
+body.tph-booting #loader #load-spinner {
+    opacity: 0 !important;
+}
+
+dialog#tph-boot-loader {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483647;
+    width: 100vw !important;
+    width: 100dvw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    outline: none !important;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     padding: clamp(24px, 6vw, 84px);
     box-sizing: border-box;
-    background: var(--tph-bg);
-    color: var(--tph-text);
+    background: var(--tph-bg) !important;
+    color: var(--tph-text) !important;
     font-family: var(--tph-font-mono);
-    transition: opacity 380ms ease, visibility 0s linear 380ms;
+    opacity: 1;
+    transition: opacity 320ms ease;
 }
 
-#tph-boot-loader::before {
+dialog#tph-boot-loader::backdrop {
+    background: var(--tph-bg) !important;
+}
+
+dialog#tph-boot-loader::before {
     position: absolute;
     inset: 20px;
     border: 1px solid var(--tph-accent-soft);
@@ -169,9 +200,8 @@ body[data-tph-palette="archive"] {
     pointer-events: none;
 }
 
-#tph-boot-loader.is-done {
+dialog#tph-boot-loader.is-done {
     opacity: 0;
-    visibility: hidden;
     pointer-events: none;
 }
 
@@ -738,92 +768,15 @@ body.tph-active .nemo-rewrite-menu-item {
 }
 
 /* ==========================================================================
-   5. PERSISTENT CAPSULE DOCK (#tph-rail) + BENTO COCKPIT (#tph-cockpit)
+   5. FULL-WIDTH SYMMETRIC BENTO COCKPIT (#tph-cockpit — NO SIDE PANEL!)
    ========================================================================== */
-#tph-rail {
-    position: fixed;
-    top: 16px;
-    bottom: 16px;
-    left: 14px;
-    z-index: 3600;
-    width: 54px;
-    padding: 12px 0;
-    box-sizing: border-box;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    background-color: var(--tph-surface);
-    border-radius: 999px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
-}
-
-body:is(.tph-cockpit-open, .tph-page-open) #tph-rail {
-    display: flex;
-}
-
-.tph-rail-chat-btn {
-    width: 38px;
-    height: 38px;
-    border: 0;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: #ffffff;
-    background: var(--tph-accent);
-    box-shadow: 0 4px 14px var(--tph-accent-glow);
-    cursor: pointer;
-    transition: transform 160ms ease;
-}
-
-.tph-rail-chat-btn:hover {
-    transform: scale(1.06);
-}
-
-.tph-rail-nav {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.tph-rail-btn {
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: var(--tph-text);
-    background: transparent;
-    opacity: 0.56;
-    cursor: pointer;
-    transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
-}
-
-.tph-rail-btn:hover,
-.tph-rail-btn.is-active {
-    opacity: 1;
-    color: var(--tph-accent);
-    background: var(--tph-accent-soft);
-}
-
-.tph-rail-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--tph-accent);
-}
-
-/* Bento Cockpit Screen — instant opaque swap so underlying pages never flash through */
 #tph-cockpit {
     position: fixed;
     inset: 0;
     z-index: 3550;
     display: none;
     box-sizing: border-box;
-    padding: 16px 18px 16px 82px;
+    padding: clamp(14px, 2vw, 22px);
     background-color: var(--tph-bg);
     background-image: var(--tph-ambient-glow);
     color: var(--tph-text);
@@ -1283,10 +1236,10 @@ body.tph-page-open::after {
     position: fixed;
     top: 0;
     right: 0;
-    left: 80px;
+    left: 0;
     z-index: 3580;
     height: 60px;
-    padding: 0 24px;
+    padding: 0 clamp(14px, 3vw, 28px);
     box-sizing: border-box;
     display: none;
     align-items: center;
@@ -1348,19 +1301,19 @@ body.tph-active #top-settings-holder > .drawer:not(#ai-config-button) > .drawer-
     top: 60px !important;
     right: 0 !important;
     bottom: 0 !important;
-    left: 80px !important;
+    left: 0 !important;
     z-index: 3500 !important;
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
     box-sizing: border-box;
-    width: calc(100dvw - 80px) !important;
+    width: 100dvw !important;
     min-width: 0 !important;
     max-width: none !important;
     height: calc(100dvh - 60px) !important;
     max-height: none !important;
     margin: 0 !important;
-    padding: 22px clamp(18px, 4vw, 56px) 36px !important;
+    padding: 22px clamp(16px, 4vw, 56px) 36px !important;
     color: var(--tph-text) !important;
     background-color: var(--tph-page-solid) !important;
     background-image: none !important;
@@ -1421,32 +1374,11 @@ body.tph-active #select_chat_popup {
 }
 
 /* ==========================================================================
-   8. SMARTPHONE OPTIMIZATION (< 640px) — FULL WIDTH + BOTTOM THUMB DOCK
+   8. SMARTPHONE OPTIMIZATION (< 640px) — FULL WIDTH
    ========================================================================== */
 @media (max-width: 639px) {
-    /* Dock moves from left side to bottom horizontal pill so phone gets 100% screen width */
-    #tph-rail {
-        top: auto;
-        right: 10px;
-        bottom: max(10px, env(safe-area-inset-bottom));
-        left: 10px;
-        width: auto;
-        height: 54px;
-        padding: 0 10px;
-        flex-direction: row;
-    }
-
-    .tph-rail-nav {
-        flex-direction: row;
-        gap: 4px;
-    }
-
-    .tph-rail-dot {
-        display: none;
-    }
-
     #tph-cockpit {
-        padding: 12px 12px calc(76px + env(safe-area-inset-bottom)) 12px;
+        padding: 12px 12px max(16px, env(safe-area-inset-bottom)) 12px;
     }
 
     .tph-bento-grid {
@@ -1549,14 +1481,13 @@ body.tph-active #select_chat_popup {
         left: 0 !important;
         width: 100dvw !important;
         height: calc(100dvh - 54px) !important;
-        padding: 16px 14px calc(82px + env(safe-area-inset-bottom)) !important;
+        padding: 16px 14px max(24px, env(safe-area-inset-bottom)) !important;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #tph-boot-loader,
+    dialog#tph-boot-loader,
     #tph-cockpit,
-    #tph-rail,
     .tph-tile {
         transition: none !important;
     }
