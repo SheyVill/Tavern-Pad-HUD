@@ -1,0 +1,1554 @@
+@import url('https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ==========================================================================
+   TAVERN PAD HUD — STANDALONE THEME & BENTO COCKPIT
+   Optimized for 13.2" Tablet (Landscape & Portrait) and Smartphones (<640px)
+   Compatible with: CarrotKernel, SillyTavern-CustomModels, NemoLore, NemoRewrite
+   ========================================================================== */
+
+:root,
+body[data-tph-palette="crimson"] {
+    --tph-bg: #080708;
+    --tph-bg-elevated: #110d10;
+    --tph-surface: #151014;
+    --tph-surface-2: #1d151a;
+    --tph-drawer-solid: #0f0b0e;
+    --tph-page-solid: #090709;
+    --tph-text: #f5f2ed;
+    --tph-text-muted: #9e9693;
+    --tph-italics: #9a9491;
+    --tph-quote: #ff949c;
+    --tph-accent: #ed1b2f;
+    --tph-accent-deep: #b10f1f;
+    --tph-accent-soft: rgba(237, 27, 47, 0.18);
+    --tph-accent-glow: rgba(237, 27, 47, 0.34);
+    --tph-divider: rgba(255, 255, 255, 0.08);
+    --tph-row-bg: rgba(255, 255, 255, 0.045);
+    --tph-row-hover: rgba(237, 27, 47, 0.15);
+    --tph-cta-bg: #f5f2ed;
+    --tph-cta-text: #090708;
+    --tph-chat-card: rgba(65, 7, 14, 0.36);
+    --tph-chat-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
+    --tph-reasoning-bg: rgba(28, 10, 14, 0.62);
+    --tph-portrait-border: rgba(177, 15, 31, 0.56);
+    --tph-portrait-bg: rgba(0, 0, 0, 0.26);
+    --tph-composer-bg: #120e11;
+    --tph-hero-scrim: linear-gradient(90deg, rgba(13, 9, 11, 0.95) 0%, rgba(18, 11, 14, 0.76) 46%, rgba(13, 9, 11, 0.1) 100%);
+    --tph-widget-grad: linear-gradient(155deg, rgba(112, 14, 27, 0.5) 0%, rgba(22, 14, 18, 0.96) 100%);
+    --tph-ambient-glow: radial-gradient(circle at 36% 26%, rgba(185, 18, 36, 0.18), transparent 60%);
+    --tph-bg-filter: brightness(0.72);
+    --tph-header-blur-opacity: 0.45;
+    --tph-font-display: 'Jura', 'Manrope', sans-serif;
+    --tph-font-ui: 'Manrope', system-ui, -apple-system, sans-serif;
+    --tph-font-mono: 'Share Tech Mono', monospace;
+}
+
+body[data-tph-palette="violet"] {
+    --tph-bg: #080712;
+    --tph-bg-elevated: #110e20;
+    --tph-surface: #151226;
+    --tph-surface-2: #1d1836;
+    --tph-drawer-solid: #0f0d1e;
+    --tph-page-solid: #090813;
+    --tph-text: #f3f0ff;
+    --tph-text-muted: #9e99bd;
+    --tph-italics: #a39ec2;
+    --tph-quote: #dfb5ff;
+    --tph-accent: #c86bfa;
+    --tph-accent-deep: #8b3dff;
+    --tph-accent-soft: rgba(200, 107, 250, 0.19);
+    --tph-accent-glow: rgba(200, 107, 250, 0.34);
+    --tph-divider: rgba(220, 205, 255, 0.09);
+    --tph-row-bg: rgba(255, 255, 255, 0.05);
+    --tph-row-hover: rgba(200, 107, 250, 0.16);
+    --tph-cta-bg: #f3f0ff;
+    --tph-cta-text: #0b0918;
+    --tph-chat-card: rgba(38, 18, 74, 0.38);
+    --tph-chat-shadow: 0 6px 22px rgba(4, 2, 14, 0.34);
+    --tph-reasoning-bg: rgba(22, 14, 44, 0.64);
+    --tph-portrait-border: rgba(196, 128, 255, 0.52);
+    --tph-portrait-bg: rgba(10, 7, 24, 0.32);
+    --tph-composer-bg: #120f22;
+    --tph-hero-scrim: linear-gradient(90deg, rgba(11, 9, 23, 0.95) 0%, rgba(18, 14, 36, 0.76) 46%, rgba(11, 9, 23, 0.1) 100%);
+    --tph-widget-grad: linear-gradient(155deg, rgba(98, 44, 168, 0.5) 0%, rgba(19, 15, 38, 0.96) 100%);
+    --tph-ambient-glow: radial-gradient(circle at 38% 26%, rgba(184, 92, 255, 0.2), transparent 60%);
+    --tph-bg-filter: brightness(0.72) saturate(1.05);
+    --tph-header-blur-opacity: 0.45;
+}
+
+body[data-tph-palette="emerald"] {
+    --tph-bg: #070d0c;
+    --tph-bg-elevated: #0c1614;
+    --tph-surface: #101c1a;
+    --tph-surface-2: #162623;
+    --tph-drawer-solid: #0b1413;
+    --tph-page-solid: #070e0d;
+    --tph-text: #ebf5f2;
+    --tph-text-muted: #8ea8a1;
+    --tph-italics: #93ada6;
+    --tph-quote: #7ef2cd;
+    --tph-accent: #39d9a9;
+    --tph-accent-deep: #159e78;
+    --tph-accent-soft: rgba(57, 217, 169, 0.18);
+    --tph-accent-glow: rgba(57, 217, 169, 0.3);
+    --tph-divider: rgba(210, 250, 238, 0.09);
+    --tph-row-bg: rgba(255, 255, 255, 0.045);
+    --tph-row-hover: rgba(57, 217, 169, 0.15);
+    --tph-cta-bg: #ebf5f2;
+    --tph-cta-text: #06110f;
+    --tph-chat-card: rgba(12, 56, 46, 0.36);
+    --tph-chat-shadow: 0 6px 22px rgba(0, 8, 6, 0.34);
+    --tph-reasoning-bg: rgba(10, 34, 28, 0.62);
+    --tph-portrait-border: rgba(57, 217, 169, 0.46);
+    --tph-portrait-bg: rgba(4, 16, 14, 0.32);
+    --tph-composer-bg: #0d1715;
+    --tph-hero-scrim: linear-gradient(90deg, rgba(7, 15, 14, 0.95) 0%, rgba(11, 24, 21, 0.76) 46%, rgba(7, 15, 14, 0.1) 100%);
+    --tph-widget-grad: linear-gradient(155deg, rgba(22, 112, 88, 0.48) 0%, rgba(13, 24, 22, 0.96) 100%);
+    --tph-ambient-glow: radial-gradient(circle at 38% 26%, rgba(45, 190, 148, 0.18), transparent 60%);
+    --tph-bg-filter: brightness(0.72);
+    --tph-header-blur-opacity: 0.42;
+}
+
+body[data-tph-palette="archive"] {
+    --tph-bg: #dcdcd7;
+    --tph-bg-elevated: #eaeae5;
+    --tph-surface: #efefeb;
+    --tph-surface-2: #e2e2dd;
+    --tph-drawer-solid: #f4f4f0;
+    --tph-page-solid: #e6e6e1;
+    --tph-text: #151514;
+    --tph-text-muted: #5c5c58;
+    --tph-italics: #575753;
+    --tph-quote: #000000;
+    --tph-accent: #181817;
+    --tph-accent-deep: #000000;
+    --tph-accent-soft: rgba(20, 20, 20, 0.09);
+    --tph-accent-glow: rgba(20, 20, 20, 0.16);
+    --tph-divider: rgba(20, 20, 20, 0.12);
+    --tph-row-bg: rgba(0, 0, 0, 0.05);
+    --tph-row-hover: rgba(0, 0, 0, 0.09);
+    --tph-cta-bg: #161615;
+    --tph-cta-text: #f5f5f2;
+    --tph-chat-card: rgba(247, 247, 244, 0.9);
+    --tph-chat-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    --tph-reasoning-bg: rgba(226, 226, 220, 0.88);
+    --tph-portrait-border: rgba(20, 20, 20, 0.28);
+    --tph-portrait-bg: rgba(210, 210, 204, 0.6);
+    --tph-composer-bg: #f6f6f3;
+    --tph-hero-scrim: linear-gradient(90deg, rgba(238, 238, 233, 0.96) 0%, rgba(238, 238, 233, 0.8) 48%, rgba(238, 238, 233, 0.14) 100%);
+    --tph-widget-grad: linear-gradient(155deg, #cfcfc8 0%, #e7e7e2 100%);
+    --tph-ambient-glow: none;
+    --tph-bg-filter: brightness(0.95) contrast(0.96);
+    --tph-header-blur-opacity: 0.16;
+}
+
+/* ==========================================================================
+   1. STARTUP LOADING SCREEN
+   ========================================================================== */
+#tph-boot-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999990;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: clamp(24px, 6vw, 84px);
+    box-sizing: border-box;
+    background: var(--tph-bg);
+    color: var(--tph-text);
+    font-family: var(--tph-font-mono);
+    transition: opacity 380ms ease, visibility 0s linear 380ms;
+}
+
+#tph-boot-loader::before {
+    position: absolute;
+    inset: 20px;
+    border: 1px solid var(--tph-accent-soft);
+    border-radius: 20px;
+    content: '';
+    pointer-events: none;
+}
+
+#tph-boot-loader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.tph-loader-box {
+    width: 100%;
+}
+
+.tph-loader-meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.tph-loader-pct {
+    color: var(--tph-accent);
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1;
+}
+
+.tph-loader-track {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: var(--tph-divider);
+    overflow: hidden;
+}
+
+.tph-loader-bar {
+    display: block;
+    width: 12%;
+    height: 100%;
+    background: var(--tph-accent);
+    transition: width 180ms ease-out;
+}
+
+/* ==========================================================================
+   2. STANDALONE CHAT LAYOUT (NO OUROBOROS NEEDED!)
+   ========================================================================== */
+#bg1 {
+    filter: var(--tph-bg-filter) !important;
+}
+
+body.tph-active #top-bar {
+    display: none !important;
+}
+
+body.tph-active #sheld {
+    top: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    width: min(100dvw, 1080px) !important;
+    max-width: 100dvw !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    padding-left: 64px;
+    padding-right: 12px;
+    box-sizing: border-box;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body.tph-active #chat {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 0 !important;
+    padding-top: 14px !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Standalone Ouroboros-like Message Header & Structure */
+body.tph-active #chat .mes {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    margin-bottom: 42px !important;
+    padding: 0 6px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+body.tph-active #chat .mes .mesAvatarWrapper {
+    position: absolute;
+    top: 14px;
+    left: 8px;
+    right: 8px;
+    z-index: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    pointer-events: none;
+    overflow: hidden;
+    height: 54px;
+}
+
+body.tph-active #chat .mes .mesAvatarWrapper .avatar {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 54px !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+}
+
+body.tph-active #chat .mes .mesAvatarWrapper .avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    filter: blur(44px) brightness(0.45) saturate(1.15);
+    opacity: var(--tph-header-blur-opacity);
+}
+
+body.tph-active #chat .mes .mesAvatarWrapper :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay) {
+    position: relative;
+    z-index: 2;
+    font: 400 11px/1.25 var(--tph-font-mono);
+    color: var(--tph-text-muted);
+    opacity: 0.85;
+}
+
+body.tph-active #chat .mes_block {
+    position: relative;
+    z-index: 2;
+    width: 100% !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+body.tph-active #chat .mes_block .ch_name {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 8px;
+    padding: 8px 4px 6px !important;
+}
+
+body.tph-active #chat .mes .name_text {
+    display: inline-block;
+    color: var(--tph-text) !important;
+    font-family: var(--tph-font-display) !important;
+    font-size: clamp(1.35rem, 2.5vw, 2.25rem) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+body.tph-active #chat .mes small.timestamp {
+    color: var(--tph-text-muted) !important;
+    font-family: var(--tph-font-mono);
+    font-size: 11px;
+}
+
+/* Touch-friendly message action buttons (compatible with CarrotKernel extraMesButtons) */
+body.tph-active #chat .mes .mes_buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+body.tph-active #chat .mes .mes_button {
+    min-width: 30px;
+    min-height: 30px;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--tph-text-muted);
+    transition: color 150ms ease, background-color 150ms ease;
+}
+
+body.tph-active #chat .mes .mes_button:hover {
+    color: var(--tph-text);
+    background: var(--tph-row-bg);
+}
+
+/* BORDERLESS CHAT MESSAGE CARD (border: 0! Single GPU-light blur layer for 120Hz tablet/phone scrolling) */
+body.tph-active #chat .mes .mes_block .mes_text {
+    position: relative;
+    z-index: 2;
+    display: flow-root;
+    box-sizing: border-box;
+    margin: 6px 0 10px !important;
+    padding: 24px 30px 30px 28px !important;
+    color: var(--tph-text) !important;
+    font-family: var(--tph-font-ui);
+    line-height: 1.62;
+    background: var(--tph-chat-card) !important;
+    border: 0 !important;
+    outline: none !important;
+    border-radius: 18px !important;
+    box-shadow: var(--tph-chat-shadow) !important;
+    backdrop-filter: blur(7px) saturate(92%);
+    -webkit-backdrop-filter: blur(7px) saturate(92%);
+    overflow: hidden;
+    user-select: text !important;
+    -webkit-user-select: text !important;
+}
+
+body.tph-active #chat .mes_text :is(em, i) {
+    color: var(--tph-italics) !important;
+}
+
+body.tph-active #chat .mes_text q,
+body.tph-active #chat .mes_text q::before,
+body.tph-active #chat .mes_text q::after,
+body.tph-active #chat .mes_text q :is(em, i) {
+    color: var(--tph-quote) !important;
+}
+
+body.tph-active #chat .mes_reasoning_header {
+    background: var(--tph-row-bg) !important;
+    color: var(--tph-text) !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    padding: 5px 14px !important;
+    margin-bottom: 6px;
+}
+
+body.tph-active #chat .mes_reasoning {
+    padding: 14px 18px !important;
+    margin: 8px 0 !important;
+    color: var(--tph-text) !important;
+    background: var(--tph-reasoning-bg) !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+}
+
+/* HD ORIGINAL CHARACTER PORTRAIT INSIDE MESSAGE (Sharp /characters/ file, wraps cleanly!) */
+body.tph-active #chat .tph-message-portrait {
+    position: relative;
+    float: left;
+    box-sizing: border-box;
+    width: clamp(175px, 28%, 325px);
+    max-width: calc(48% - 12px);
+    margin: 6px 22px 14px 0;
+    padding: 4px;
+    overflow: hidden;
+    background: var(--tph-portrait-bg);
+    border: 1px solid var(--tph-portrait-border);
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    shape-outside: inset(0 round 14px);
+}
+
+body.tph-active #chat .tph-message-portrait img {
+    display: block;
+    width: 100%;
+    max-height: 46dvh;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 10px;
+}
+
+/* Subtle techno-archive reticle corners in Light Archive mode */
+body[data-tph-palette="archive"] #chat .tph-message-portrait::after {
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(20, 20, 20, 0.32);
+    border-radius: 8px;
+    content: '';
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   3. TWO MINIMAL ICONSAX ORBS IN CHAT CORNER + SOLID OPAQUE PRESET DRAWER
+   ========================================================================== */
+#tph-menu-button {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 3100;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--tph-text);
+    background: var(--tph-surface);
+    border: 1px solid var(--tph-divider);
+    border-radius: 50%;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+    cursor: pointer;
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+#tph-menu-button:hover,
+#tph-menu-button:active {
+    border-color: var(--tph-accent);
+    transform: scale(1.04);
+}
+
+body.tph-cockpit-open #tph-menu-button,
+body.tph-page-open #tph-menu-button {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Keep ONLY #ai-config-button toggle visible in chat below #tph-menu-button */
+body.tph-active:not(.tph-cockpit-open) #top-settings-holder {
+    position: fixed !important;
+    top: 66px !important;
+    left: 14px !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 3500 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 44px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    pointer-events: none;
+}
+
+body.tph-active #top-settings-holder > .drawer {
+    display: block;
+    width: 0;
+    height: 0;
+    pointer-events: auto;
+}
+
+body.tph-active #top-settings-holder > .drawer:not(#ai-config-button) > .drawer-toggle {
+    display: none !important;
+}
+
+body.tph-active #top-settings-holder > #ai-config-button {
+    width: 44px;
+    height: 44px;
+}
+
+body.tph-active #top-settings-holder > #ai-config-button > .drawer-toggle {
+    position: relative;
+    display: grid !important;
+    place-items: center;
+    width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--tph-text) !important;
+    background: var(--tph-surface) !important;
+    border: 1px solid var(--tph-divider) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38) !important;
+    cursor: pointer;
+    transition: border-color 180ms ease, transform 180ms ease;
+}
+
+body.tph-active #top-settings-holder > #ai-config-button:has(.drawer-content.openDrawer) > .drawer-toggle,
+body.tph-active #top-settings-holder > #ai-config-button > .drawer-toggle:hover {
+    border-color: var(--tph-accent) !important;
+}
+
+body.tph-page-open #top-settings-holder > #ai-config-button > .drawer-toggle,
+body.tph-cockpit-open #top-settings-holder > #ai-config-button > .drawer-toggle {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+body.tph-active #top-settings-holder .drawer-icon {
+    font-size: 15px !important;
+    color: inherit !important;
+    opacity: 0.9;
+}
+
+body.tph-active #top-settings-holder > .drawer > .drawer-content.closedDrawer {
+    display: none !important;
+}
+
+/* 100% SOLID OPAQUE SIDE PRESET PANEL — NO CHAT BLEED-THROUGH! */
+body.tph-active #top-settings-holder > #ai-config-button > #left-nav-panel.openDrawer {
+    position: fixed !important;
+    top: 12px !important;
+    bottom: 12px !important;
+    left: 68px !important;
+    right: auto !important;
+    z-index: 3520 !important;
+    display: block !important;
+    box-sizing: border-box;
+    width: clamp(320px, 34vw, 430px) !important;
+    max-width: calc(100dvw - 80px) !important;
+    height: calc(100dvh - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    margin: 0 !important;
+    padding: 18px 16px !important;
+    color: var(--tph-text) !important;
+    background-color: var(--tph-drawer-solid) !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--tph-divider) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   4. FLOATING MESSAGE COMPOSER (#send_form) — SOLID & MOBILE KEYBOARD SAFE
+   ========================================================================== */
+body.tph-active #form_sheld {
+    margin: 0 auto max(10px, env(safe-area-inset-bottom)) !important;
+    padding: 0 6px !important;
+    box-sizing: border-box;
+}
+
+body.tph-active #send_form {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px;
+    padding: 7px 11px !important;
+    background-color: var(--tph-composer-bg) !important;
+    border: 1px solid var(--tph-divider) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+body.tph-active #send_form:has(#send_textarea:focus-visible) {
+    border-color: var(--tph-accent) !important;
+}
+
+body.tph-active #nonQRFormItems {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px;
+    width: 100%;
+    min-height: 38px;
+}
+
+body.tph-active #leftSendForm,
+body.tph-active #rightSendForm {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    gap: 4px;
+    padding: 0 !important;
+}
+
+body.tph-active #leftSendForm > div,
+body.tph-active #rightSendForm > div:not(#send_but) {
+    flex: 0 0 36px;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    color: var(--tph-text-muted) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+}
+
+body.tph-active #leftSendForm > div.displayNone,
+body.tph-active #rightSendForm > div.displayNone:not(#send_but) {
+    display: none !important;
+}
+
+body.tph-active #send_textarea {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    color: var(--tph-text) !important;
+    font-family: var(--tph-font-ui) !important;
+    font-size: 16px !important; /* Prevents unwanted auto-zoom on Android/iOS browsers */
+    line-height: 1.42 !important;
+    background: transparent !important;
+    border: 0 !important;
+    resize: none !important;
+}
+
+body.tph-active #send_textarea::placeholder {
+    color: var(--tph-text-muted) !important;
+    opacity: 0.72;
+}
+
+body.tph-active #send_but,
+body.tph-active #send_form.no-connection #send_but.displayNone {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, var(--tph-accent), var(--tph-accent-deep)) !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 14px var(--tph-accent-glow) !important;
+    cursor: pointer;
+}
+
+/* Solid opaque popups for #options, #extensionsMenu, NemoRewrite menu */
+body.tph-active :is(#options, #extensionsMenu) {
+    background-color: var(--tph-drawer-solid) !important;
+    color: var(--tph-text) !important;
+    border: 1px solid var(--tph-divider) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72) !important;
+    backdrop-filter: none !important;
+    padding: 6px !important;
+}
+
+body.tph-active .nemo-rewrite-menu-item {
+    padding: 8px 12px !important;
+    min-height: 36px;
+}
+
+/* ==========================================================================
+   5. PERSISTENT CAPSULE DOCK (#tph-rail) + BENTO COCKPIT (#tph-cockpit)
+   ========================================================================== */
+#tph-rail {
+    position: fixed;
+    top: 16px;
+    bottom: 16px;
+    left: 14px;
+    z-index: 3600;
+    width: 54px;
+    padding: 12px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--tph-surface);
+    border-radius: 999px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-10px);
+    transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
+}
+
+body:is(.tph-cockpit-open, .tph-page-open) #tph-rail {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+    transition-delay: 0s;
+}
+
+.tph-rail-chat-btn {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    background: var(--tph-accent);
+    box-shadow: 0 4px 14px var(--tph-accent-glow);
+    cursor: pointer;
+    transition: transform 160ms ease;
+}
+
+.tph-rail-chat-btn:hover {
+    transform: scale(1.06);
+}
+
+.tph-rail-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.tph-rail-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--tph-text);
+    background: transparent;
+    opacity: 0.56;
+    cursor: pointer;
+    transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.tph-rail-btn:hover,
+.tph-rail-btn.is-active {
+    opacity: 1;
+    color: var(--tph-accent);
+    background: var(--tph-accent-soft);
+}
+
+.tph-rail-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tph-accent);
+}
+
+/* Bento Cockpit Screen */
+#tph-cockpit {
+    position: fixed;
+    inset: 0;
+    z-index: 3550;
+    box-sizing: border-box;
+    padding: 16px 18px 16px 82px;
+    background-color: var(--tph-bg);
+    background-image: var(--tph-ambient-glow);
+    color: var(--tph-text);
+    font-family: var(--tph-font-ui);
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+body.tph-cockpit-open #tph-cockpit {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+.tph-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+    min-height: calc(100dvh - 32px);
+    max-width: 1420px;
+    margin: 0 auto;
+}
+
+.tph-col-primary {
+    grid-column: span 7 / span 7;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tph-col-secondary {
+    grid-column: span 5 / span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tph-tile {
+    position: relative;
+    border-radius: 24px;
+    background-color: var(--tph-surface);
+    border: 0;
+    box-sizing: border-box;
+    transition: transform 180ms ease, background-color 200ms ease;
+}
+
+/* HERO VIEWPORT WITH 2-LAYER BLURRED + SHARP MASKED HD ARTWORK */
+.tph-hero-tile {
+    flex: 1 1 auto;
+    min-height: 290px;
+    padding: clamp(18px, 2.4vw, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background-color: var(--tph-bg-elevated);
+}
+
+.tph-hero-art-blur {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-position: center 25%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(22px) saturate(1.12);
+    transform: scale(1.12);
+    opacity: 0.56;
+    pointer-events: none;
+}
+
+.tph-hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--tph-hero-scrim);
+    pointer-events: none;
+}
+
+.tph-hero-art-sharp {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 60%;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.42) 24%, #000 54%, #000 100%),
+                        linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.42) 24%, #000 54%, #000 100%),
+                linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+    mask-composite: intersect;
+}
+
+.tph-hero-art-sharp img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.tph-hero-top,
+.tph-hero-mid,
+.tph-hero-actions {
+    position: relative;
+    z-index: 3;
+}
+
+.tph-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tph-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--tph-accent-soft);
+    color: var(--tph-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tph-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tph-accent);
+}
+
+.tph-hero-persona {
+    font: 400 12px/1 var(--tph-font-mono);
+    color: var(--tph-text-muted);
+}
+
+.tph-hero-mid {
+    margin: auto 0;
+    padding: 16px 0;
+    max-width: 68%;
+}
+
+.tph-telemetry-big {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.tph-telemetry-num {
+    font: 300 clamp(38px, 4.6vw, 62px)/0.95 var(--tph-font-mono);
+    letter-spacing: -0.02em;
+}
+
+.tph-telemetry-unit {
+    font: 400 12px/1.2 var(--tph-font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--tph-text-muted);
+}
+
+.tph-hero-title {
+    margin: 8px 0 0;
+    font: 600 clamp(20px, 2.3vw, 30px)/1.12 var(--tph-font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tph-hero-preview {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--tph-text-muted);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+.tph-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.tph-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--tph-cta-bg);
+    color: var(--tph-cta-text);
+    font: 600 13px/1 var(--tph-font-ui);
+    cursor: pointer;
+    transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.tph-btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+.tph-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--tph-row-bg);
+    color: var(--tph-text);
+    font: 500 13px/1 var(--tph-font-ui);
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+
+.tph-btn-ghost:hover {
+    background: var(--tph-row-hover);
+}
+
+/* Bottom Instrument Sub-Tiles */
+.tph-sub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.tph-instrument {
+    min-height: 126px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    color: var(--tph-text);
+    cursor: pointer;
+}
+
+.tph-inst-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font: 400 11px/1 var(--tph-font-mono);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tph-text-muted);
+}
+
+.tph-inst-value {
+    margin-top: 10px;
+    font: 600 clamp(16px, 1.5vw, 20px)/1.2 var(--tph-font-mono);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tph-inst-sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--tph-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Palette Tactile Chips inside Atmosphere Tile */
+.tph-palette-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.tph-pal-chip {
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 999px;
+    font: 500 12px/1 var(--tph-font-ui);
+    color: var(--tph-text);
+    background: var(--tph-row-bg);
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.tph-pal-chip.is-active {
+    background: var(--tph-accent);
+    color: #ffffff;
+}
+
+/* Right Column: Memory/World Telemetry Card + Quick Stack */
+.tph-memory-tile {
+    padding: 20px 22px;
+    min-height: 205px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--tph-widget-grad);
+}
+
+.tph-mem-stats {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0 6px;
+    font-family: var(--tph-font-mono);
+}
+
+.tph-mem-num {
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 300;
+}
+
+.tph-mem-label {
+    font-size: 12px;
+    color: var(--tph-text-muted);
+}
+
+.tph-wave-svg {
+    width: 100%;
+    height: 28px;
+    overflow: visible;
+}
+
+.tph-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.tph-action-pill {
+    padding: 7px 13px;
+    border: 0;
+    border-radius: 999px;
+    font: 600 12px/1 var(--tph-font-ui);
+    background: var(--tph-row-bg);
+    color: var(--tph-text);
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.tph-action-pill.is-solid {
+    background: var(--tph-cta-bg);
+    color: var(--tph-cta-text);
+}
+
+.tph-action-pill:hover {
+    background: var(--tph-row-hover);
+}
+
+/* Quick Jump Stack & Recent Characters Strip */
+.tph-stack-tile {
+    flex: 1 1 auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tph-recent-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+}
+
+.tph-recent-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.tph-recent-avatar {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--tph-divider);
+    border-radius: 13px;
+    overflow: hidden;
+    background: var(--tph-bg-elevated);
+    cursor: pointer;
+    transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.tph-recent-avatar:hover {
+    transform: translateY(-2px);
+    border-color: var(--tph-accent);
+}
+
+.tph-recent-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.tph-stack-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tph-stack-btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--tph-text);
+    background: var(--tph-row-bg);
+    font: 500 13px/1.2 var(--tph-font-ui);
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.tph-stack-btn:hover {
+    background: var(--tph-row-hover);
+    transform: translateX(2px);
+}
+
+.tph-stack-meta {
+    font: 400 12px/1 var(--tph-font-mono);
+    color: var(--tph-text-muted);
+}
+
+/* ==========================================================================
+   6. STANDALONE DRAWER PAGES (SOLID OPAQUE + Z-INDEX SAFE FOR POPUPS!)
+   ========================================================================== */
+body.tph-page-open::after {
+    position: fixed;
+    inset: 0;
+    z-index: 3490;
+    background: var(--tph-page-solid);
+    content: '';
+    pointer-events: auto;
+}
+
+#tph-page-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 80px;
+    z-index: 3580;
+    height: 60px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--tph-page-solid);
+    border-bottom: 1px solid var(--tph-divider);
+    color: var(--tph-text);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+body.tph-page-open:not(.tph-cockpit-open) #tph-page-header {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.tph-page-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.tph-page-title {
+    font: 600 16px/1.1 var(--tph-font-display);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tph-page-subtabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tph-page-subtabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tph-subtab {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 999px;
+    font: 500 12px/1 var(--tph-font-ui);
+    color: var(--tph-text-muted);
+    background: var(--tph-row-bg);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.tph-subtab.is-active {
+    color: #ffffff;
+    background: var(--tph-accent);
+}
+
+body.tph-active:not(.tph-cockpit-open) #top-settings-holder > .drawer:not(#ai-config-button) > .drawer-content.openDrawer {
+    position: fixed !important;
+    top: 60px !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 80px !important;
+    z-index: 3500 !important;
+    display: block !important;
+    box-sizing: border-box;
+    width: calc(100dvw - 80px) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: calc(100dvh - 60px) !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 22px clamp(18px, 4vw, 56px) 36px !important;
+    color: var(--tph-text) !important;
+    background-color: var(--tph-page-solid) !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure ST Character Editor (#character_popup) & Past Chats (#shadow_select_chat_popup) ALWAYS sit above open pages! */
+body.tph-active #character_popup {
+    z-index: 4200 !important;
+    background-color: var(--tph-drawer-solid) !important;
+    color: var(--tph-text) !important;
+    border: 1px solid var(--tph-divider) !important;
+    border-radius: 18px !important;
+    backdrop-filter: none !important;
+}
+
+body.tph-active #shadow_select_chat_popup {
+    z-index: 4300 !important;
+}
+
+body.tph-active #select_chat_popup {
+    background-color: var(--tph-drawer-solid) !important;
+    color: var(--tph-text) !important;
+    border: 1px solid var(--tph-divider) !important;
+    border-radius: 18px !important;
+}
+
+/* ==========================================================================
+   7. TABLET PORTRAIT (640px – 1024px, e.g. OnePlus Pad 4 Vertical)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .tph-col-primary {
+        grid-column: span 12 / span 12;
+    }
+
+    .tph-col-secondary {
+        grid-column: span 12 / span 12;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .tph-hero-tile {
+        min-height: 250px;
+    }
+}
+
+/* ==========================================================================
+   8. SMARTPHONE OPTIMIZATION (< 640px) — FULL WIDTH + BOTTOM THUMB DOCK
+   ========================================================================== */
+@media (max-width: 639px) {
+    /* Dock moves from left side to bottom horizontal pill so phone gets 100% screen width */
+    #tph-rail {
+        top: auto;
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 10px;
+        width: auto;
+        height: 54px;
+        padding: 0 10px;
+        flex-direction: row;
+        transform: translateY(12px);
+    }
+
+    body:is(.tph-cockpit-open, .tph-page-open) #tph-rail {
+        transform: translateY(0);
+    }
+
+    .tph-rail-nav {
+        flex-direction: row;
+        gap: 4px;
+    }
+
+    .tph-rail-dot {
+        display: none;
+    }
+
+    #tph-cockpit {
+        padding: 12px 12px calc(76px + env(safe-area-inset-bottom)) 12px;
+    }
+
+    .tph-bento-grid {
+        gap: 10px;
+        min-height: auto;
+    }
+
+    .tph-col-secondary,
+    .tph-sub-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .tph-hero-tile {
+        min-height: 215px;
+        padding: 16px;
+    }
+
+    .tph-hero-mid {
+        max-width: 78%;
+    }
+
+    .tph-hero-art-sharp {
+        width: 66%;
+    }
+
+    /* Full-width chat on phone with lighter GPU blur */
+    body.tph-active #sheld {
+        width: 100dvw !important;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
+
+    #tph-menu-button {
+        top: 10px;
+        left: 10px;
+        width: 38px;
+        height: 38px;
+    }
+
+    body.tph-active:not(.tph-cockpit-open) #top-settings-holder {
+        top: 10px !important;
+        left: 54px !important;
+        width: 38px !important;
+    }
+
+    body.tph-active #top-settings-holder > #ai-config-button,
+    body.tph-active #top-settings-holder > #ai-config-button > .drawer-toggle {
+        width: 38px !important;
+        height: 38px !important;
+        min-height: 38px !important;
+    }
+
+    body.tph-active #chat {
+        padding-top: 52px !important;
+    }
+
+    body.tph-active #chat .mes .mes_block .mes_text {
+        padding: 18px 16px 22px !important;
+        border-radius: 16px !important;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* On narrow phone screens (<600px), stack HD portrait cleanly on top so text gets full readable width */
+    body.tph-active #chat .tph-message-portrait {
+        float: none;
+        width: min(100%, 260px);
+        max-width: 100%;
+        margin: 8px auto 14px;
+        shape-outside: none;
+    }
+
+    body.tph-active #chat .tph-message-portrait img {
+        max-height: 36dvh;
+    }
+
+    /* Solid full-width Preset drawer on phone */
+    body.tph-active #top-settings-holder > #ai-config-button > #left-nav-panel.openDrawer {
+        top: 56px !important;
+        left: 8px !important;
+        right: 8px !important;
+        bottom: max(10px, env(safe-area-inset-bottom)) !important;
+        width: calc(100dvw - 16px) !important;
+        max-width: none !important;
+        height: auto !important;
+        max-height: none !important;
+        border-radius: 18px !important;
+    }
+
+    /* Full-width pages on phone above the bottom dock */
+    #tph-page-header {
+        left: 0;
+        height: 54px;
+        padding: 0 14px;
+    }
+
+    body.tph-active:not(.tph-cockpit-open) #top-settings-holder > .drawer:not(#ai-config-button) > .drawer-content.openDrawer {
+        top: 54px !important;
+        left: 0 !important;
+        width: 100dvw !important;
+        height: calc(100dvh - 54px) !important;
+        padding: 16px 14px calc(82px + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tph-boot-loader,
+    #tph-cockpit,
+    #tph-rail,
+    .tph-tile {
+        transition: none !important;
+    }
+}
