@@ -345,11 +345,12 @@ function openChatScreen() {
 }
 
 function openCockpit() {
-    closeAllDrawers();
-    refreshCockpitTelemetry();
+    // 1. Paint opaque cockpit immediately in the same frame BEFORE closing underlying drawers
     document.body.classList.add('tph-cockpit-open');
     document.getElementById('tph-cockpit')?.setAttribute('aria-hidden', 'false');
+    closeAllDrawers();
     updateRailHighlight('cockpit');
+    refreshCockpitTelemetry();
 }
 
 function findGroupForDrawer(drawerId) {
@@ -390,12 +391,16 @@ function openDrawerPage(drawerId) {
     const targetIcon = targetDrawer?.querySelector('.drawer-icon');
     if (!targetDrawer || !targetContent) return;
 
-    // 1. Activate opaque page backdrop BEFORE hiding cockpit so chat never flashes underneath
-    document.body.classList.add('tph-page-open');
-    document.body.dataset.tphDrawer = drawerId;
-    updatePageHeader(drawerId);
+    // If this exact drawer is already the active page, do nothing (prevents redundant reflow)
+    if (
+        document.body.classList.contains('tph-page-open') &&
+        !document.body.classList.contains('tph-cockpit-open') &&
+        targetContent.classList.contains('openDrawer')
+    ) {
+        return;
+    }
 
-    // 2. Synchronously close any other open drawer
+    // 1. Synchronously hide any previously open drawer FIRST so two drawers never coexist in 1 paint frame
     document.querySelectorAll('#top-settings-holder > .drawer > .drawer-content.openDrawer').forEach((openEl) => {
         if (openEl === targetContent) return;
         openEl.classList.remove('openDrawer');
@@ -407,24 +412,31 @@ function openDrawerPage(drawerId) {
         }
     });
 
-    // 3. Synchronously open target drawer
-    if (targetContent.classList.contains('closedDrawer')) {
-        targetContent.classList.remove('closedDrawer');
-        targetContent.classList.add('openDrawer');
-        if (targetIcon) {
-            targetIcon.classList.remove('closedIcon');
-            targetIcon.classList.add('openIcon');
-        }
+    // 2. Synchronously open target drawer & activate opaque page canvas in the exact same JS turn
+    targetContent.classList.remove('closedDrawer');
+    targetContent.classList.add('openDrawer');
+    if (targetIcon) {
+        targetIcon.classList.remove('closedIcon');
+        targetIcon.classList.add('openIcon');
     }
 
-    if (drawerId === 'rightNavHolder') {
-        document.getElementById('rm_button_characters')?.click();
-        window.jQuery?.('#rm_print_characters_block').trigger('scroll');
-    }
-
-    // 4. Hide cockpit overlay
+    document.body.classList.add('tph-page-open');
+    document.body.dataset.tphDrawer = drawerId;
     document.body.classList.remove('tph-cockpit-open');
     document.getElementById('tph-cockpit')?.setAttribute('aria-hidden', 'true');
+    updatePageHeader(drawerId);
+
+    // 3. Only switch to character list inside rightNavHolder if not already visible (avoids full DOM rebuild + jQuery fade!)
+    if (drawerId === 'rightNavHolder') {
+        const charBlock = document.getElementById('rm_characters_block');
+        const isCharListVisible = charBlock && window.getComputedStyle(charBlock).display !== 'none';
+        if (!isCharListVisible) {
+            document.getElementById('rm_button_characters')?.click();
+        }
+        window.requestAnimationFrame(() => {
+            window.jQuery?.('#rm_print_characters_block').trigger('scroll');
+        });
+    }
 }
 
 /* ==========================================================================
