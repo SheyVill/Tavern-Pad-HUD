@@ -481,7 +481,7 @@ body.tph-page-open #tph-menu-button {
 }
 
 /* Keep ONLY #ai-config-button toggle visible in chat below #tph-menu-button */
-body.tph-active:not(.tph-cockpit-open) #top-settings-holder {
+body.tph-active #top-settings-holder {
     position: fixed !important;
     top: 66px !important;
     left: 14px !important;
@@ -551,8 +551,35 @@ body.tph-active #top-settings-holder .drawer-icon {
     opacity: 0.9;
 }
 
+/* Kill ST native discrete display/height transitions & @starting-style so old pages NEVER linger or flash! */
+body.tph-active #top-settings-holder > .drawer > .drawer-content,
+body.tph-active #top-settings-holder > .drawer > .drawer-content.openDrawer,
+body.tph-active #top-settings-holder > .drawer > .drawer-content.closedDrawer,
+body.tph-active .fillLeft.openDrawer,
+body.tph-active .fillRight.openDrawer {
+    transition: none !important;
+    transition-property: none !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    transition-behavior: normal !important;
+    animation: none !important;
+}
+
 body.tph-active #top-settings-holder > .drawer > .drawer-content.closedDrawer {
     display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
 }
 
 /* 100% SOLID OPAQUE SIDE PRESET PANEL — NO CHAT BLEED-THROUGH! */
@@ -722,26 +749,17 @@ body.tph-active .nemo-rewrite-menu-item {
     width: 54px;
     padding: 12px 0;
     box-sizing: border-box;
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
     background-color: var(--tph-surface);
     border-radius: 999px;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-10px);
-    transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
 }
 
 body:is(.tph-cockpit-open, .tph-page-open) #tph-rail {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(0);
-    transition-delay: 0s;
+    display: flex;
 }
 
 .tph-rail-chat-btn {
@@ -798,11 +816,12 @@ body:is(.tph-cockpit-open, .tph-page-open) #tph-rail {
     background: var(--tph-accent);
 }
 
-/* Bento Cockpit Screen */
+/* Bento Cockpit Screen — instant opaque swap so underlying pages never flash through */
 #tph-cockpit {
     position: fixed;
     inset: 0;
     z-index: 3550;
+    display: none;
     box-sizing: border-box;
     padding: 16px 18px 16px 82px;
     background-color: var(--tph-bg);
@@ -812,17 +831,10 @@ body:is(.tph-cockpit-open, .tph-page-open) #tph-rail {
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 220ms ease, visibility 0s linear 220ms;
 }
 
 body.tph-cockpit-open #tph-cockpit {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition-delay: 0s;
+    display: block;
 }
 
 .tph-bento-grid {
@@ -1276,22 +1288,17 @@ body.tph-page-open::after {
     height: 60px;
     padding: 0 24px;
     box-sizing: border-box;
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     background: var(--tph-page-solid);
     border-bottom: 1px solid var(--tph-divider);
     color: var(--tph-text);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
 }
 
 body.tph-page-open:not(.tph-cockpit-open) #tph-page-header {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+    display: flex;
 }
 
 .tph-page-title-wrap {
@@ -1336,7 +1343,7 @@ body.tph-page-open:not(.tph-cockpit-open) #tph-page-header {
     background: var(--tph-accent);
 }
 
-body.tph-active:not(.tph-cockpit-open) #top-settings-holder > .drawer:not(#ai-config-button) > .drawer-content.openDrawer {
+body.tph-active #top-settings-holder > .drawer:not(#ai-config-button) > .drawer-content.openDrawer {
     position: fixed !important;
     top: 60px !important;
     right: 0 !important;
@@ -1344,6 +1351,8 @@ body.tph-active:not(.tph-cockpit-open) #top-settings-holder > .drawer:not(#ai-co
     left: 80px !important;
     z-index: 3500 !important;
     display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     box-sizing: border-box;
     width: calc(100dvw - 80px) !important;
     min-width: 0 !important;
@@ -1363,6 +1372,11 @@ body.tph-active:not(.tph-cockpit-open) #top-settings-holder > .drawer:not(#ai-co
     overflow-x: hidden !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
+}
+
+body.tph-active #top-settings-holder > #rightNavHolder > #right-nav-panel.openDrawer {
+    display: flex !important;
+    flex-direction: column !important;
 }
 
 /* Ensure ST Character Editor (#character_popup) & Past Chats (#shadow_select_chat_popup) ALWAYS sit above open pages! */
@@ -1420,11 +1434,6 @@ body.tph-active #select_chat_popup {
         height: 54px;
         padding: 0 10px;
         flex-direction: row;
-        transform: translateY(12px);
-    }
-
-    body:is(.tph-cockpit-open, .tph-page-open) #tph-rail {
-        transform: translateY(0);
     }
 
     .tph-rail-nav {
@@ -1478,7 +1487,7 @@ body.tph-active #select_chat_popup {
         height: 38px;
     }
 
-    body.tph-active:not(.tph-cockpit-open) #top-settings-holder {
+    body.tph-active #top-settings-holder {
         top: 10px !important;
         left: 54px !important;
         width: 38px !important;
@@ -1535,7 +1544,7 @@ body.tph-active #select_chat_popup {
         padding: 0 14px;
     }
 
-    body.tph-active:not(.tph-cockpit-open) #top-settings-holder > .drawer:not(#ai-config-button) > .drawer-content.openDrawer {
+    body.tph-active #top-settings-holder > .drawer:not(#ai-config-button) > .drawer-content.openDrawer {
         top: 54px !important;
         left: 0 !important;
         width: 100dvw !important;
