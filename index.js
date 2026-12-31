@@ -158,79 +158,6 @@ function getFullAvatarUrl(rawSrc) {
 }
 
 /* ==========================================================================
-   STARTUP LOADING SCREEN (Top-layer <dialog> so it covers ST's native modal loader)
-   ========================================================================== */
-function installBootLoader() {
-    if (document.getElementById('tph-boot-loader')) return;
-
-    document.body.classList.add('tph-booting');
-
-    const loader = document.createElement('dialog');
-    loader.id = 'tph-boot-loader';
-    loader.setAttribute('aria-label', 'Загрузка Таверны');
-    loader.innerHTML = `
-        <div class="tph-loader-box">
-            <div class="tph-loader-meta">
-                <span>TAVERN // PAD HUD</span>
-                <span class="tph-loader-pct" id="tph-loader-pct">018%</span>
-            </div>
-            <div class="tph-loader-track">
-                <i class="tph-loader-bar" id="tph-loader-bar" style="width:18%"></i>
-            </div>
-        </div>
-    `;
-    document.body.append(loader);
-    try {
-        loader.showModal();
-    } catch {
-        loader.setAttribute('open', '');
-    }
-
-    const startedAt = performance.now();
-    const MIN_VISIBLE_MS = 950;
-    let pct = 18;
-    let finished = false;
-    const pctEl = loader.querySelector('#tph-loader-pct');
-    const barEl = loader.querySelector('#tph-loader-bar');
-
-    const tick = window.setInterval(() => {
-        if (finished) return;
-        // Keep #tph-boot-loader at the top of #top-layer if ST re-opens its loader dialog
-        pct = Math.min(94, pct + Math.max(3, Math.round((96 - pct) * 0.22)));
-        if (pctEl) pctEl.textContent = `${String(pct).padStart(3, '0')}%`;
-        if (barEl) barEl.style.width = `${pct}%`;
-    }, 110);
-
-    const finishBoot = () => {
-        if (finished) return;
-        finished = true;
-        window.clearInterval(tick);
-
-        const elapsed = performance.now() - startedAt;
-        const remaining = Math.max(0, MIN_VISIBLE_MS - elapsed);
-
-        window.setTimeout(() => {
-            if (pctEl) pctEl.textContent = '100%';
-            if (barEl) barEl.style.width = '100%';
-            window.setTimeout(() => {
-                document.body.classList.remove('tph-booting');
-                loader.classList.add('is-done');
-                window.setTimeout(() => {
-                    try {
-                        if (loader.open) loader.close();
-                    } catch { /* ignore */ }
-                    loader.remove();
-                }, 340);
-            }, 220);
-        }, remaining);
-    };
-
-    // Failsafe so slow mobile networks never trap the screen
-    window.setTimeout(finishBoot, 4500);
-    return finishBoot;
-}
-
-/* ==========================================================================
    HD INLINE PORTRAITS IN CHAT MESSAGES (Mobile-GPU & Streaming Optimized)
    ========================================================================== */
 function findFirstStoryInsertionTarget(mesText) {
@@ -690,33 +617,40 @@ function buildHUD() {
         openCockpit();
     });
 
-    // 2. Page Header for Open Drawers (#tph-page-header) — with direct Back to Menu & To Chat buttons
+    // 2. Page Header for Open Drawers (#tph-page-header) — direct Back to Menu & To Chat buttons
     const pageHeader = document.createElement('header');
     pageHeader.id = 'tph-page-header';
     pageHeader.innerHTML = `
         <div class="tph-page-title-wrap">
-            <button type="button" class="tph-btn-ghost" data-tph-action="cockpit" style="height:34px;padding:0 14px;font-size:12px;">
-                <span>← Меню</span>
+            <button type="button" id="tph-back-menu-btn" class="tph-btn-ghost" data-tph-action="cockpit" style="height:36px;padding:0 14px;font-size:12px;">
+                ← Меню
             </button>
             <span class="tph-page-title">РАЗДЕЛ</span>
             <div class="tph-page-subtabs"></div>
         </div>
-        <button type="button" class="tph-btn-primary" data-tph-action="chat" style="height:34px;padding:0 16px;font-size:12px;">
-            <span>В чат</span>
-            <span>→</span>
+        <button type="button" id="tph-go-chat-btn" class="tph-btn-primary" data-tph-action="chat" style="height:36px;padding:0 16px;font-size:12px;">
+            В чат →
         </button>
     `;
+
+    pageHeader.querySelector('#tph-back-menu-btn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openCockpit();
+    });
+
+    pageHeader.querySelector('#tph-go-chat-btn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openChatScreen();
+    });
 
     pageHeader.addEventListener('click', (e) => {
         e.stopPropagation();
         const subtab = e.target.closest('[data-tph-drawer]');
         if (subtab) {
             openDrawerPage(subtab.dataset.tphDrawer);
-            return;
         }
-        const act = e.target.closest('[data-tph-action]');
-        if (act?.dataset.tphAction === 'cockpit') openCockpit();
-        if (act?.dataset.tphAction === 'chat') openChatScreen();
     });
 
     // 4. Bento Cockpit (#tph-cockpit)
@@ -956,12 +890,15 @@ function installExtensionSettingsUI() {
 }
 
 /* ==========================================================================
-   INITIALIZATION
+   INITIALIZATION (No boot loader interference!)
    ========================================================================== */
 function initTavernPadHUD() {
+    // Clean up any leftover loader element if hot-reloaded
+    document.getElementById('tph-boot-loader')?.remove();
+    document.body.classList.remove('tph-booting');
+
     document.body.classList.add('tph-active');
     applyPalette(getSavedPalette());
-    const finishBoot = installBootLoader();
 
     const mount = () => {
         buildHUD();
@@ -976,12 +913,10 @@ function initTavernPadHUD() {
         if (ctx?.eventSource && ctx?.event_types?.APP_READY) {
             ctx.eventSource.on(ctx.event_types.APP_READY, () => {
                 refreshCockpitTelemetry();
-                finishBoot?.();
             });
         } else {
             window.setTimeout(() => {
                 refreshCockpitTelemetry();
-                finishBoot?.();
             }, 600);
         }
     };
