@@ -143,102 +143,26 @@ body[data-tph-palette="archive"] {
 }
 
 /* ==========================================================================
-   1. STARTUP LOADING SCREEN (TOP-LAYER <dialog> OVER NATIVE ST LOADER)
+   1. VIEWPORT & TOUCH SAFETY (Fixes ST mobile-styles.css <=1000px Portrait bug!)
    ========================================================================== */
-#preloader,
-.popup:has(#loader) {
-    background: var(--tph-bg) !important;
-    background-image: none !important;
-    border: 0 !important;
-    box-shadow: none !important;
-}
-
-.popup:has(#loader)::backdrop {
-    background: var(--tph-bg) !important;
-    backdrop-filter: none !important;
-}
-
-body.tph-booting #loader #load-spinner {
-    opacity: 0 !important;
-}
-
-dialog#tph-boot-loader {
+body.tph-active {
     position: fixed !important;
     inset: 0 !important;
-    z-index: 2147483647;
     width: 100vw !important;
     width: 100dvw !important;
-    max-width: none !important;
     height: 100vh !important;
     height: 100dvh !important;
-    max-height: none !important;
     margin: 0 !important;
-    border: 0 !important;
-    outline: none !important;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding: clamp(24px, 6vw, 84px);
-    box-sizing: border-box;
-    background: var(--tph-bg) !important;
-    color: var(--tph-text) !important;
-    font-family: var(--tph-font-mono);
-    opacity: 1;
-    transition: opacity 320ms ease;
+    overflow: hidden !important;
+    touch-action: manipulation !important;
 }
 
-dialog#tph-boot-loader::backdrop {
-    background: var(--tph-bg) !important;
-}
-
-dialog#tph-boot-loader::before {
-    position: absolute;
-    inset: 20px;
-    border: 1px solid var(--tph-accent-soft);
-    border-radius: 20px;
-    content: '';
-    pointer-events: none;
-}
-
-dialog#tph-boot-loader.is-done {
-    opacity: 0;
-    pointer-events: none;
-}
-
-.tph-loader-box {
-    width: 100%;
-}
-
-.tph-loader-meta {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-}
-
-.tph-loader-pct {
-    color: var(--tph-accent);
-    font-size: clamp(24px, 3vw, 38px);
-    line-height: 1;
-}
-
-.tph-loader-track {
-    position: relative;
-    width: 100%;
-    height: 2px;
-    background: var(--tph-divider);
-    overflow: hidden;
-}
-
-.tph-loader-bar {
-    display: block;
-    width: 12%;
-    height: 100%;
-    background: var(--tph-accent);
-    transition: width 180ms ease-out;
+#tph-cockpit,
+body.tph-active #chat,
+body.tph-active #top-settings-holder > .drawer > .drawer-content.openDrawer,
+body.tph-active .scrollableInner,
+body.tph-active .scrollableInnerFull {
+    touch-action: pan-y !important;
 }
 
 /* ==========================================================================
@@ -253,18 +177,21 @@ body.tph-active #top-bar {
 }
 
 body.tph-active #sheld {
+    position: fixed !important;
     top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
     height: 100vh !important;
     height: 100dvh !important;
     max-height: 100dvh !important;
     width: min(100dvw, 1080px) !important;
     max-width: 100dvw !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    margin: 0 !important;
-    padding-left: 64px;
-    padding-right: 12px;
-    box-sizing: border-box;
+    margin: 0 auto !important;
+    transform: none !important;
+    padding-left: 64px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box !important;
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -622,7 +549,8 @@ body.tph-active #top-settings-holder > #ai-config-button > #left-nav-panel.openD
     z-index: 3520 !important;
     display: block !important;
     box-sizing: border-box;
-    width: clamp(320px, 34vw, 430px) !important;
+    min-width: 0 !important;
+    width: clamp(300px, 36vw, 430px) !important;
     max-width: calc(100dvw - 80px) !important;
     height: calc(100dvh - 24px) !important;
     max-height: calc(100dvh - 24px) !important;
@@ -773,9 +701,11 @@ body.tph-active .nemo-rewrite-menu-item {
 #tph-cockpit {
     position: fixed;
     inset: 0;
-    z-index: 3550;
-    display: none;
+    z-index: 3900;
+    display: none !important;
     box-sizing: border-box;
+    width: 100dvw;
+    height: 100dvh;
     padding: clamp(14px, 2vw, 22px);
     background-color: var(--tph-bg);
     background-image: var(--tph-ambient-glow);
@@ -787,20 +717,23 @@ body.tph-active .nemo-rewrite-menu-item {
 }
 
 body.tph-cockpit-open #tph-cockpit {
-    display: block;
+    display: block !important;
 }
 
 .tph-bento-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 14px;
-    min-height: calc(100dvh - 32px);
+    min-height: calc(100dvh - 44px);
     max-width: 1420px;
+    width: 100%;
     margin: 0 auto;
+    box-sizing: border-box;
 }
 
 .tph-col-primary {
     grid-column: span 7 / span 7;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -808,6 +741,7 @@ body.tph-cockpit-open #tph-cockpit {
 
 .tph-col-secondary {
     grid-column: span 5 / span 5;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -815,10 +749,12 @@ body.tph-cockpit-open #tph-cockpit {
 
 .tph-tile {
     position: relative;
+    min-width: 0;
     border-radius: 24px;
     background-color: var(--tph-surface);
     border: 0;
     box-sizing: border-box;
+    overflow: hidden;
     transition: transform 180ms ease, background-color 200ms ease;
 }
 
@@ -1233,39 +1169,53 @@ body.tph-page-open::after {
 }
 
 #tph-page-header {
-    position: fixed;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: 3580;
-    height: 60px;
-    padding: 0 clamp(14px, 3vw, 28px);
-    box-sizing: border-box;
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: var(--tph-page-solid);
-    border-bottom: 1px solid var(--tph-divider);
-    color: var(--tph-text);
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    z-index: 4050 !important;
+    width: 100dvw !important;
+    height: 60px !important;
+    padding: 0 clamp(12px, 2.5vw, 28px) !important;
+    box-sizing: border-box !important;
+    display: none !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    background: var(--tph-page-solid) !important;
+    border-bottom: 1px solid var(--tph-divider) !important;
+    color: var(--tph-text) !important;
+    pointer-events: auto !important;
 }
 
 body.tph-page-open:not(.tph-cockpit-open) #tph-page-header {
-    display: flex;
+    display: flex !important;
+}
+
+#tph-page-header button {
+    flex-shrink: 0 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    position: relative;
+    z-index: 2;
 }
 
 .tph-page-title-wrap {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
 }
 
 .tph-page-title {
-    font: 600 16px/1.1 var(--tph-font-display);
-    letter-spacing: 0.1em;
+    font: 600 clamp(13px, 1.6vw, 16px)/1.1 var(--tph-font-display);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .tph-page-subtabs {
@@ -1306,14 +1256,14 @@ body.tph-active #top-settings-holder > .drawer:not(#ai-config-button) > .drawer-
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
-    box-sizing: border-box;
+    box-sizing: border-box !important;
     width: 100dvw !important;
-    min-width: 0 !important;
-    max-width: none !important;
+    min-width: 100dvw !important;
+    max-width: 100dvw !important;
     height: calc(100dvh - 60px) !important;
-    max-height: none !important;
+    max-height: calc(100dvh - 60px) !important;
     margin: 0 !important;
-    padding: 22px clamp(16px, 4vw, 56px) 36px !important;
+    padding: 20px clamp(14px, 3.5vw, 52px) 36px !important;
     color: var(--tph-text) !important;
     background-color: var(--tph-page-solid) !important;
     background-image: none !important;
@@ -1354,22 +1304,35 @@ body.tph-active #select_chat_popup {
 }
 
 /* ==========================================================================
-   7. TABLET PORTRAIT (640px – 1024px, e.g. OnePlus Pad 4 Vertical)
+   7. TABLET PORTRAIT (640px – 1024px, e.g. OnePlus Pad 4 Vertical <=1000px)
    ========================================================================== */
 @media (max-width: 1024px) {
+    .tph-bento-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-height: auto;
+    }
+
     .tph-col-primary {
-        grid-column: span 12 / span 12;
+        width: 100%;
     }
 
     .tph-col-secondary {
-        grid-column: span 12 / span 12;
+        width: 100%;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
     }
 
     .tph-hero-tile {
-        min-height: 250px;
+        flex: 0 0 auto;
+        min-height: 270px;
+    }
+
+    .tph-memory-tile,
+    .tph-stack-tile {
+        min-height: 200px;
     }
 }
 
@@ -1480,13 +1443,15 @@ body.tph-active #select_chat_popup {
         top: 54px !important;
         left: 0 !important;
         width: 100dvw !important;
+        min-width: 100dvw !important;
+        max-width: 100dvw !important;
         height: calc(100dvh - 54px) !important;
+        max-height: calc(100dvh - 54px) !important;
         padding: 16px 14px max(24px, env(safe-area-inset-bottom)) !important;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    dialog#tph-boot-loader,
     #tph-cockpit,
     .tph-tile {
         transition: none !important;
