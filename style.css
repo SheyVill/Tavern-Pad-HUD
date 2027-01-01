@@ -571,11 +571,11 @@ body.tph-active #top-settings-holder > #ai-config-button > #left-nav-panel.openD
 }
 
 /* ==========================================================================
-   4. FLOATING MESSAGE COMPOSER (#send_form) — SOLID & MOBILE KEYBOARD SAFE
+   4. FLOATING MESSAGE COMPOSER (#send_form) — EXACT PC CAPSULE + PHONE TRIM
    ========================================================================== */
 body.tph-active #form_sheld {
-    margin: 0 auto max(10px, env(safe-area-inset-bottom)) !important;
-    padding: 0 6px !important;
+    margin: 0 auto max(12px, env(safe-area-inset-bottom)) !important;
+    padding: 0 8px !important;
     box-sizing: border-box;
 }
 
@@ -584,18 +584,40 @@ body.tph-active #send_form {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
-    gap: 4px;
-    padding: 7px 11px !important;
+    gap: 6px;
+    box-sizing: border-box;
+    padding: 8px 12px !important;
     background-color: var(--tph-composer-bg) !important;
     border: 1px solid var(--tph-divider) !important;
     border-radius: 22px !important;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44) !important;
+    box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    outline: none !important;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
 body.tph-active #send_form:has(#send_textarea:focus-visible) {
     border-color: var(--tph-accent) !important;
+    outline: none !important;
+}
+
+/* Optional top extension/plot button bar inside #send_form (matches PC composer) */
+body.tph-active #send_form > #extension-buttons-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 !important;
+    padding: 2px 0 4px !important;
+    border-bottom: 1px solid var(--tph-divider);
+}
+
+body.tph-active #send_form > #extension-buttons-wrapper:empty,
+body.tph-active #send_form > #extension-buttons-wrapper:not(:has(*:not([style*="display: none"]):not(.displayNone))) {
+    display: none !important;
 }
 
 body.tph-active #nonQRFormItems {
@@ -603,7 +625,7 @@ body.tph-active #nonQRFormItems {
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
-    gap: 6px;
+    column-gap: 8px;
     width: 100%;
     min-height: 38px;
 }
@@ -620,63 +642,107 @@ body.tph-active #rightSendForm {
     padding: 0 !important;
 }
 
-body.tph-active #leftSendForm > div,
-body.tph-active #rightSendForm > div:not(#send_but) {
-    flex: 0 0 36px;
-    width: 36px !important;
-    height: 36px !important;
-    margin: 0 !important;
-    padding: 0 !important;
+/* ONLY display active utility icons — NEVER force hidden .stscript_btn or .mes_stop visible! */
+body.tph-active #leftSendForm > div:not(.displayNone),
+body.tph-active #rightSendForm > div:not(#send_but):not(.displayNone):not(.stscript_btn):not(.mes_stop) {
     display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    color: var(--tph-text-muted) !important;
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 50% !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
-body.tph-active #leftSendForm > div.displayNone,
-body.tph-active #rightSendForm > div.displayNone:not(#send_but) {
-    display: none !important;
+body.tph-active #leftSendForm > div,
+body.tph-active #rightSendForm > div:not(#send_but) {
+    box-sizing: border-box;
+    flex: 0 0 34px;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--tph-text-muted) !important;
+    font-size: 14px !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 50% !important;
+    opacity: 0.82 !important;
+    filter: none !important;
+    text-shadow: none !important;
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+body.tph-active #leftSendForm > div:hover,
+body.tph-active #rightSendForm > div:not(#send_but):hover {
+    color: var(--tph-text) !important;
+    background: var(--tph-row-bg) !important;
+    border-color: var(--tph-divider) !important;
+    opacity: 1 !important;
 }
 
 body.tph-active #send_textarea {
     flex: 1 1 auto !important;
     min-width: 0 !important;
-    min-height: 38px !important;
+    min-height: 36px !important;
     margin: 0 !important;
-    padding: 8px 10px !important;
+    padding: 7px 10px !important;
     color: var(--tph-text) !important;
     font-family: var(--tph-font-ui) !important;
-    font-size: 16px !important; /* Prevents unwanted auto-zoom on Android/iOS browsers */
-    line-height: 1.42 !important;
+    font-size: 0.96rem !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
     background: transparent !important;
     border: 0 !important;
+    border-top-width: 0 !important;
+    clip-path: none !important;
+    outline: none !important;
     resize: none !important;
+    text-shadow: none !important;
 }
 
 body.tph-active #send_textarea::placeholder {
     color: var(--tph-text-muted) !important;
-    opacity: 0.72;
+    opacity: 0.65;
+    text-align: left !important;
+    text-shadow: none !important;
 }
 
+/* Crisp 36px circular Send button (matches PC screenshot) */
 body.tph-active #send_but,
 body.tph-active #send_form.no-connection #send_but.displayNone {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    flex: 0 0 38px !important;
-    width: 38px !important;
-    height: 38px !important;
-    margin: 0 !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 0 0 2px !important;
     padding: 0 !important;
     color: #ffffff !important;
+    font-size: 13px !important;
     background: linear-gradient(135deg, var(--tph-accent), var(--tph-accent-deep)) !important;
-    border: 0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
     border-radius: 50% !important;
     box-shadow: 0 4px 14px var(--tph-accent-glow) !important;
+    opacity: 1 !important;
     cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+/* Stop button ONLY appears while AI is actively generating, replacing Send button cleanly */
+body.tph-active #send_form .mes_stop {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px !important;
+    color: var(--tph-accent) !important;
+    background: var(--tph-accent-soft) !important;
+    border: 1px solid var(--tph-accent) !important;
+    border-radius: 50% !important;
+    opacity: 1 !important;
+}
+
+body.tph-active #send_form:has(#mes_stop[style*="display"]:not([style*="display: none"])) #send_but {
+    display: none !important;
 }
 
 /* Solid opaque popups for #options, #extensionsMenu, NemoRewrite menu */
@@ -1373,6 +1439,15 @@ body.tph-active #select_chat_popup {
         width: 100dvw !important;
         padding-left: 4px !important;
         padding-right: 4px !important;
+    }
+
+    /* Hide Impersonate & Continue icons on narrow phone composer so text input stays wide & roomy */
+    body.tph-active #rightSendForm > :is(#mes_impersonate, #mes_continue) {
+        display: none !important;
+    }
+
+    body.tph-active #send_textarea {
+        font-size: 16px !important; /* Prevents auto-zoom on mobile phone keyboards */
     }
 
     #tph-menu-button {
